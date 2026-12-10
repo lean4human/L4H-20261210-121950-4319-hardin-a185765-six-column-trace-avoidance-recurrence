@@ -24,6 +24,30 @@
           "value": "达到原文所给的起始下标后，可以用前九项计数确定此后的每一项。"
         }
       },
+      "review": {
+        "boundary_cases": "Legal block origins avoid wraparound. The recurrence begins at n = 13, where the last lag is n − 9 = 4, so all used terms are in the source index domain.",
+        "correspondence": {
+          "conclusion": "The target asserts the displayed equality of the current integer count and its nine signed predecessor terms for every stated n.",
+          "correspondence": "The two adjacency clauses express the source pair condition, Nat.card gives the literal count, and the guard, signs and lags agree with FORMULA.",
+          "definitions": "The Lean types specify labeled (n + 1) by 6 binary matrices, natural-number main-diagonal trace of legal 2 by 2 blocks and literal cardinality.",
+          "hypotheses": "Admissible arrays require unequal traces for every horizontal and vertical one-step neighboring pair, and the recurrence index is natural with 13 ≤ n.",
+          "reviewer": "site-review-rgq0_CfqBkyp29Fw7Fg_Xl9Uv7TGndmDt-X5xIzzW_k",
+          "scope": "The target covers the stated six-column recurrence. The independent seven-column recurrence and the archive follow-ups about minimality and varying width are separate questions.",
+          "source_statement": "OEIS A185765 revision 9 gives the rectangle count in NAME, the initial index in OFFSET, and one empirical recurrence in FORMULA for n > 12."
+        },
+        "dependencies": "The statement imports Mathlib matrix trace and natural cardinality. It has no assumption about tabulated values, a transfer operator or a finite certificate.",
+        "domains": "The entries form Fin 2 and their values are natural numbers. The count is a natural cardinality and the recurrence takes place in ℤ.",
+        "evidence": {
+          "audit_sha256": "620fd44bb1deb21bf938ce28282227aec388218fc1d29e739cbac5fdc69ad482",
+          "owner_pull_request": 1,
+          "proposal_sha256": "931a0f32e2060de2b09a465a1237c7a722f59943fcfe96116d0b92d572d108b4"
+        },
+        "nonvacuity": "The matrix carrier is finite and defined for every stated index. The condition 13 ≤ n permits n = 13 and arbitrarily large indices.",
+        "preparer": "site-publication-b197081de1e3174cd2aabbf72d336ec3d5a251f5",
+        "reviewer": "site-review-rgq0_CfqBkyp29Fw7Fg_Xl9Uv7TGndmDt-X5xIzzW_k",
+        "source_sha256": "fe45491795f1402d86d3def5e7c20b5a190de47093b7b29b5a9107a633ccb42d",
+        "target_digest": "682340d2b91d5675a5d5493ebaecaf2cdc24f882c20d879769ee708fea4aae92"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "b197081de1e3174cd2aabbf72d336ec3d5a251f5",
         "sha256": "fe45491795f1402d86d3def5e7c20b5a190de47093b7b29b5a9107a633ccb42d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "682340d2b91d5675a5d5493ebaecaf2cdc24f882c20d879769ee708fea4aae92"
     }
   }
