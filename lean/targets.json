@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121950-4319-hardin-a185765-six-column-trace-avoidance-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge1$, let $a(n)$ be the number of $(n+1)\\times6$ binary arrays in which every pair of horizontally or vertically adjacent contiguous $2\\times2$ blocks has unequal traces. Prove that, with the counts viewed as integers, the following holds for every natural number $n>12$.\n\n$$\n\\begin{aligned}\na(n)={}&a(n-1)+30a(n-2)+24a(n-3)-95a(n-4)-15a(n-5)\\\\\n       &+64a(n-6)-116a(n-7)+16a(n-8)+16a(n-9).\n\\end{aligned}\n$$",
+          "title": "Hardin’s recurrence conjecture for six-column trace-avoiding arrays (OEIS A185765)",
+          "value": "The identity determines every later term from the preceding nine counts once the stated threshold is reached."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $a(n)$ 为满足下述条件的 $(n+1)\\times6$ 二元阵列数。每对水平或竖直相邻的连续 $2\\times2$ 子块的迹都不相等。将这些计数视为整数，证明对每个自然数 $n>12$，下列等式成立。\n\n$$\n\\begin{aligned}\na(n)={}&a(n-1)+30a(n-2)+24a(n-3)-95a(n-4)-15a(n-5)\\\\\n       &+64a(n-6)-116a(n-7)+16a(n-8)+16a(n-9).\n\\end{aligned}\n$$",
+          "title": "Hardin 的六列二元阵列相邻子块异迹递推猜想（OEIS A185765）",
+          "value": "达到原文所给的起始下标后，可以用前九项计数确定此后的每一项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A185765, revision 9, sole FORMULA field beginning “Empirical: a(n)=a(n-1)+30*a(n-2)”. The NAME and OFFSET fields specify the count and its indexing.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin records the recurrence as empirical in OEIS A185765. The TrureTuring team’s fixed Lean theorem proves the full recurrence for the literal array counts at every n ≥ 13.",
+        "revision": "b197081de1e3174cd2aabbf72d336ec3d5a251f5",
+        "sha256": "fe45491795f1402d86d3def5e7c20b5a190de47093b7b29b5a9107a633ccb42d"
+      },
+      "state": "preparing",
+      "target_digest": "682340d2b91d5675a5d5493ebaecaf2cdc24f882c20d879769ee708fea4aae92"
+    }
+  }
 }
