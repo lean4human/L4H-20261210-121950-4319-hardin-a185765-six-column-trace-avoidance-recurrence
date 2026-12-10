@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\ge1$, let $a(n)$ be the number of $(n+1)\\times6$ binary arrays",
+      "id": "array-space",
+      "lean_fragment": "noncomputable def hardinA185765Count (n : ℕ) : ℕ :=\n  Nat.card {A : Matrix (Fin (n + 1)) (Fin 6) (Fin 2) // hardinA185765Admissible A}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entries are in $\\{0,1\\}$. Rows and columns are labeled and distinct arrays are counted separately.",
+      "id": "binary-labeling",
+      "lean_fragment": "noncomputable def hardinA185765Count (n : ℕ) : ℕ :=\n  Nat.card {A : Matrix (Fin (n + 1)) (Fin 6) (Fin 2) // hardinA185765Admissible A}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each trace is the sum of the upper-left and lower-right entries as natural numbers.",
+      "id": "block-trace",
+      "lean_fragment": "def hardinA185765BlockTrace {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin 6) (Fin 2))\n    (i : Fin n) (j : Fin 5) : ℕ :=\n  Matrix.trace (fun r c : Fin 2 =>\n    (A (if r = 0 then i.castSucc else i.succ)\n       (if c = 0 then j.castSucc else j.succ)).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in which every pair of horizontally or vertically adjacent contiguous $2\\times2$ blocks has unequal traces.",
+      "id": "neighbor-inequalities",
+      "lean_fragment": "def hardinA185765Admissible {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin 6) (Fin 2)) : Prop :=\n  (∀ (i : Fin n) (j k : Fin 5), k.val = j.val + 1 →\n    hardinA185765BlockTrace A i j ≠ hardinA185765BlockTrace A i k) ∧\n  (∀ (i h : Fin n) (j : Fin 5), h.val = i.val + 1 →\n    hardinA185765BlockTrace A i j ≠ hardinA185765BlockTrace A h j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that, with the counts viewed as integers, the following holds for every natural number $n>12$.",
+      "id": "recurrence-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 13 ≤ n →\n    (hardinA185765Count n : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\na(n)={}&a(n-1)+30a(n-2)+24a(n-3)-95a(n-4)-15a(n-5)\\\\\n       &+64a(n-6)-116a(n-7)+16a(n-8)+16a(n-9).\n\\end{aligned}\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "    (hardinA185765Count n : ℤ) =\n      (hardinA185765Count (n - 1) : ℤ) + 30 * (hardinA185765Count (n - 2) : ℤ) +\n      24 * (hardinA185765Count (n - 3) : ℤ) - 95 * (hardinA185765Count (n - 4) : ℤ) -\n      15 * (hardinA185765Count (n - 5) : ℤ) + 64 * (hardinA185765Count (n - 6) : ℤ) -\n      116 * (hardinA185765Count (n - 7) : ℤ) + 16 * (hardinA185765Count (n - 8) : ℤ) +\n      16 * (hardinA185765Count (n - 9) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b197081de1e3174cd2aabbf72d336ec3d5a251f5",
+  "reading": {
+    "en": {
+      "contribution": "The target tests the exact integer identity for every natural index n at least thirteen, using the literal counts of six-column arrays.",
+      "credit": "R. H. Hardin recorded the empirical recurrence in OEIS A185765. The fixed TrureTuring theorem proves the identity at every stated index.",
+      "motivation": "Counting labeled binary rectangles under a local trace restriction yields a sequence for which Hardin recorded a nine-lag recurrence.",
+      "statement": "For $n\\ge1$, let $a(n)$ be the number of $(n+1)\\times6$ binary arrays in which every pair of horizontally or vertically adjacent contiguous $2\\times2$ blocks has unequal traces. Prove that, with the counts viewed as integers, the following holds for every natural number $n>12$.\n\n$$\n\\begin{aligned}\na(n)={}&a(n-1)+30a(n-2)+24a(n-3)-95a(n-4)-15a(n-5)\\\\\n       &+64a(n-6)-116a(n-7)+16a(n-8)+16a(n-9).\n\\end{aligned}\n$$",
+      "title": "Hardin’s recurrence conjecture for six-column trace-avoiding arrays (OEIS A185765)"
+    },
+    "zh": {
+      "contribution": "目标按定义直接计数六列阵列，并要求对每个不小于十三的自然数下标验证同一个整数递推等式。",
+      "credit": "R. H. Hardin 在 OEIS A185765 记录了经验递推式。TrureTuring 的固定版本定理证明了原文范围内的完整等式。",
+      "motivation": "给相邻子块施加异迹限制后，带标号二元矩形阵列的计数形成一个数列。Hardin 给出了这个数列的九项滞后递推式。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为满足下述条件的 $(n+1)\\times6$ 二元阵列数。每对水平或竖直相邻的连续 $2\\times2$ 子块的迹都不相等。将这些计数视为整数，证明对每个自然数 $n>12$，下列等式成立。\n\n$$\n\\begin{aligned}\na(n)={}&a(n-1)+30a(n-2)+24a(n-3)-95a(n-4)-15a(n-5)\\\\\n       &+64a(n-6)-116a(n-7)+16a(n-8)+16a(n-9).\n\\end{aligned}\n$$",
+      "title": "Hardin 的六列二元阵列相邻子块异迹递推猜想（OEIS A185765）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121950-4319-hardin-a185765-six-column-trace-avoidance-recurrence",
+  "review_scope": {
+    "boundary_cases": "Legal block origins avoid wraparound. The recurrence begins at n = 13, where the last lag is n − 9 = 4, so all used terms are in the source index domain.",
+    "correspondence": {
+      "conclusion": "The target asserts the displayed equality of the current integer count and its nine signed predecessor terms for every stated n.",
+      "correspondence": "The two adjacency clauses express the source pair condition, Nat.card gives the literal count, and the guard, signs and lags agree with FORMULA.",
+      "definitions": "The Lean types specify labeled (n + 1) by 6 binary matrices, natural-number main-diagonal trace of legal 2 by 2 blocks and literal cardinality.",
+      "hypotheses": "Admissible arrays require unequal traces for every horizontal and vertical one-step neighboring pair, and the recurrence index is natural with 13 ≤ n.",
+      "reviewer": "site-review-rgq0_CfqBkyp29Fw7Fg_Xl9Uv7TGndmDt-X5xIzzW_k",
+      "scope": "The target covers the stated six-column recurrence. The independent seven-column recurrence and the archive follow-ups about minimality and varying width are separate questions.",
+      "source_statement": "OEIS A185765 revision 9 gives the rectangle count in NAME, the initial index in OFFSET, and one empirical recurrence in FORMULA for n > 12."
+    },
+    "dependencies": "The statement imports Mathlib matrix trace and natural cardinality. It has no assumption about tabulated values, a transfer operator or a finite certificate.",
+    "domains": "The entries form Fin 2 and their values are natural numbers. The count is a natural cardinality and the recurrence takes place in ℤ.",
+    "nonvacuity": "The matrix carrier is finite and defined for every stated index. The condition 13 ≤ n permits n = 13 and arbitrarily large indices.",
+    "preparer": "site-publication-b197081de1e3174cd2aabbf72d336ec3d5a251f5",
+    "reviewer": "site-review-rgq0_CfqBkyp29Fw7Fg_Xl9Uv7TGndmDt-X5xIzzW_k",
+    "source_sha256": "fe45491795f1402d86d3def5e7c20b5a190de47093b7b29b5a9107a633ccb42d",
+    "target_digest": "682340d2b91d5675a5d5493ebaecaf2cdc24f882c20d879769ee708fea4aae92"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A185765, revision 9, sole FORMULA field beginning “Empirical: a(n)=a(n-1)+30*a(n-2)”. The NAME and OFFSET fields specify the count and its indexing.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin records the recurrence as empirical in OEIS A185765. The TrureTuring team’s fixed Lean theorem proves the full recurrence for the literal array counts at every n ≥ 13.",
+    "revision": "b197081de1e3174cd2aabbf72d336ec3d5a251f5",
+    "sha256": "fe45491795f1402d86d3def5e7c20b5a190de47093b7b29b5a9107a633ccb42d"
+  },
+  "source_digest": "fe45491795f1402d86d3def5e7c20b5a190de47093b7b29b5a9107a633ccb42d",
+  "sources": {
+    "README.md": {
+      "sha256": "fe45491795f1402d86d3def5e7c20b5a190de47093b7b29b5a9107a633ccb42d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.SetTheory.Cardinal.NatCard\n\n/-- Main-diagonal trace in natural numbers for the contiguous block at (i, j). -/\ndef hardinA185765BlockTrace {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin 6) (Fin 2))\n    (i : Fin n) (j : Fin 5) : ℕ :=\n  Matrix.trace (fun r c : Fin 2 =>\n    (A (if r = 0 then i.castSucc else i.succ)\n       (if c = 0 then j.castSucc else j.succ)).val)\n\n/-- Both kinds of neighboring blocks have unequal traces. -/\ndef hardinA185765Admissible {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin 6) (Fin 2)) : Prop :=\n  (∀ (i : Fin n) (j k : Fin 5), k.val = j.val + 1 →\n    hardinA185765BlockTrace A i j ≠ hardinA185765BlockTrace A i k) ∧\n  (∀ (i h : Fin n) (j : Fin 5), h.val = i.val + 1 →\n    hardinA185765BlockTrace A i j ≠ hardinA185765BlockTrace A h j)\n\n/-- Count labeled arrays with the specified trace inequalities. -/\nnoncomputable def hardinA185765Count (n : ℕ) : ℕ :=\n  Nat.card {A : Matrix (Fin (n + 1)) (Fin 6) (Fin 2) // hardinA185765Admissible A}\n\n/-- OEIS A185765, the empirical recurrence at every stated index. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 13 ≤ n →\n    (hardinA185765Count n : ℤ) =\n      (hardinA185765Count (n - 1) : ℤ) + 30 * (hardinA185765Count (n - 2) : ℤ) +\n      24 * (hardinA185765Count (n - 3) : ℤ) - 95 * (hardinA185765Count (n - 4) : ℤ) -\n      15 * (hardinA185765Count (n - 5) : ℤ) + 64 * (hardinA185765Count (n - 6) : ℤ) -\n      116 * (hardinA185765Count (n - 7) : ℤ) + 16 * (hardinA185765Count (n - 8) : ℤ) +\n      16 * (hardinA185765Count (n - 9) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "682340d2b91d5675a5d5493ebaecaf2cdc24f882c20d879769ee708fea4aae92"
+  },
+  "target_id": "proposition"
+}

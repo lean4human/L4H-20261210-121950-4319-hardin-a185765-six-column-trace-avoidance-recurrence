@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The definition also has an n = 0 value, but the recurrence uses only n ≥ 13 and its smallest lagged index is four.",
+      "clause": "array-space",
+      "conclusion": "The finite subtype cardinality defines a(n) itself. The equality later refers to this count at every lag.",
+      "definitions": "A member of Matrix (Fin (n + 1)) (Fin 6) (Fin 2) assigns one of two entries to each position in the required rectangle.",
+      "dependencies": "The definition uses Mathlib finite cardinality and the local admissibility predicate. The OEIS table of values supplies no Lean hypothesis.",
+      "hypotheses": "The count uses precisely the admissible subtype of that matrix type, so the conditions on the counted arrays are part of the definition.",
+      "nonvacuity": "The ambient type is finite and nonempty for every stated n. The admissible subtype denotes a concrete set even if its count at an index were zero.",
+      "quantifiers": "The OEIS offset starts at n = 1. For each such n the count is a function of the row parameter, and the theorem gives a separate threshold.",
+      "scope_and_credit": "OEIS A185765 NAME identifies the six-column count and OFFSET fixes its indexing. R. H. Hardin is the credited entry author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the row type still has two labeled rows and the column type still has six labeled columns, as the source count requires.",
+      "clause": "binary-labeling",
+      "conclusion": "Nat.card of the subtype is the number of distinct labeled arrays satisfying the restrictions. Each counted object is one matrix.",
+      "definitions": "The Fin 2 values are zero and one. A matrix is a function on the fixed row and column index types, with no quotient.",
+      "dependencies": "The definition uses Fin, Matrix and Nat.card. It requires no chosen representatives, prescribed initial values or extra counting assumptions.",
+      "hypotheses": "The only filter on assignments is the conjunction of the two neighbor restrictions. Labeling is built into the matrix carrier.",
+      "nonvacuity": "The binary carrier has two actual elements and arbitrary labeled assignments form a finite space, so the counting definition has a concrete domain.",
+      "quantifiers": "Every position independently has the Fin 2 entry type. Cardinality counts each admissible whole assignment once.",
+      "scope_and_credit": "This explicates the conventional count in A185765 NAME. Counting arrays up to flips or other symmetries would change that count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the final legal column origin j = 4 the block uses columns 4 and 5. The row indices handle the final legal origin in the same way.",
+      "clause": "block-trace",
+      "conclusion": "Matrix.trace sums the main diagonal in ℕ. The block trace is the ordinary sum and can take each of the values zero, one and two.",
+      "definitions": "The diagonal positions r = c = 0 and r = c = 1 select the upper-left and lower-right entries. Taking .val embeds both entries into ℕ.",
+      "dependencies": "Mathlib Matrix.trace supplies the diagonal sum. The definition needs only Fin embeddings and the natural values of the binary entries.",
+      "hypotheses": "Origins in Fin n and Fin 5 and their successor positions stay within the n + 1 rows and six columns of the rectangle.",
+      "nonvacuity": "For n ≥ 1 there are legal row origins and five legal column origins. The diagonal sum can distinguish zero, one and two.",
+      "quantifiers": "For any array of the declared size and any legal origin i, j, the local definition gives the trace of the block at that origin.",
+      "scope_and_credit": "This is the standard interpretation of the trace of a 2 by 2 subblock in A185765 NAME and agrees with the fixed TrureTuring archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 there is only one block row, so the vertical condition is empty there. Horizontal neighbors still exist across the five block columns.",
+      "clause": "neighbor-inequalities",
+      "conclusion": "Both kinds of adjacent pairs must have unequal traces. Enumerating each pair in its increasing direction suffices because inequality is symmetric.",
+      "definitions": "The top-left origin identifies a contiguous block. Indices whose natural values differ by one pick exactly consecutive origins.",
+      "dependencies": "The admissibility predicate depends on the local natural-number block trace and the bounded Fin origins. It has no external premises.",
+      "hypotheses": "Each implication requires the corresponding one-step relation between origins. Neither diagonal pairs nor wraparound pairs satisfy these conditions.",
+      "nonvacuity": "At recurrence indices n ≥ 13 there are actual horizontal and vertical neighbor pairs, so neither condition is an empty universal restriction.",
+      "quantifiers": "Both conjuncts universally quantify legal origins. They check a one-column increase with rows fixed and a one-row increase with columns fixed.",
+      "scope_and_credit": "The conjunction retains both directions in A185765 NAME and restricts only adjacent contiguous blocks within the same array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality excludes n = 12. At n = 13 the last lag is n − 9 = 4, inside the OEIS positive index domain.",
+      "clause": "recurrence-domain",
+      "conclusion": "The positive obligation is the recurrence identity at each allowed index, including n = 13.",
+      "definitions": "The recurrence is an equality of integer casts of natural cardinalities, with the sequence still indexed by natural numbers.",
+      "dependencies": "The equivalence of thresholds is elementary natural-number order. All n − k indices used here are the intended differences.",
+      "hypotheses": "The only premise on the outer universal index is 13 ≤ n. In particular the statement assumes no transfer certificate.",
+      "nonvacuity": "The bound is attained by n = 13 and holds for every larger natural number, giving an unbounded family of equalities.",
+      "quantifiers": "Lean quantifies all n : ℕ and uses 13 ≤ n, exactly equivalent to n > 12 for natural indices.",
+      "scope_and_credit": "A185765 FORMULA gives this exact range. The reported computation at n = 12 is outside the obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All nine predecessor indices are positive at the starting index and thereafter. Thus truncated subtraction on ℕ never changes a lag.",
+      "clause": "signed-recurrence",
+      "conclusion": "The coefficients for lags one through nine are 1, 30, 24, −95, −15, 64, −116, 16, 16 in that order, on the right of the equality.",
+      "definitions": "Each a(n − k) means the same labeled-array count as a(n). Each summand uses its cast to ℤ before any signed arithmetic.",
+      "dependencies": "The target uses the local cardinality definition and integer arithmetic. Transfer-system lemmas are internal to the separate upstream proof.",
+      "hypotheses": "The recurrence has the displayed n ≥ 13 guard and no initial-value or finite-certificate hypothesis.",
+      "nonvacuity": "The equality refers to actual finite cardinalities and holds at every stated index when proved. The target does not quantify over arbitrary sequences.",
+      "quantifiers": "For each natural n satisfying the displayed threshold there is one equality comparing the current count to its preceding nine counts.",
+      "scope_and_credit": "Hardin’s FORMULA supplies the empirical identity. TrureTuring result supplies the complete proof of that identity at the fixed revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "931a0f32e2060de2b09a465a1237c7a722f59943fcfe96116d0b92d572d108b4",
+  "repository": "lean4human/L4H-20261210-121950-4319-hardin-a185765-six-column-trace-avoidance-recurrence",
+  "reviewer_operation": "site-review-rgq0_CfqBkyp29Fw7Fg_Xl9Uv7TGndmDt-X5xIzzW_k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete A185765 NAME, OFFSET and sole FORMULA against the frozen README and Target. The six clauses cover the array dimensions and binary carrier, labeling and literal counting, ordinary block trace, both adjacency directions, the natural index bound, and all nine signed integer terms. The positive statement is the single empirical six-column identity. The seven-column source and the archive follow-ups have separate coordinates.",
+  "source_digest": "fe45491795f1402d86d3def5e7c20b5a190de47093b7b29b5a9107a633ccb42d",
+  "target_id": "proposition"
+}
